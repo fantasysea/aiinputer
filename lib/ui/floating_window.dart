@@ -58,90 +58,81 @@ class FloatingWindow extends StatelessWidget {
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
             onPanStart: (_) => windowManager.startDragging(),
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Container(
-                width: 320,
-                height: 66,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(22),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withAlpha(26),
-                      blurRadius: 24,
-                      offset: const Offset(0, 14),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    const SizedBox(width: 10),
-                    _MicButton(
-                      status: status,
-                      onTap: () {
-                        if (status == AppStatus.error) {
-                          controller.openSettings();
-                          return;
-                        }
-                        toggleRecording();
-                      },
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+            child: Container(
+              width: double.infinity,
+              height: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: const Color(0x33FFFFFF), width: 1),
+              ),
+              child: Row(
+                children: [
+                  const SizedBox(width: 10),
+                  _MicButton(
+                    status: status,
+                    onTap: () {
+                      if (status == AppStatus.error) {
+                        controller.openSettings();
+                        return;
+                      }
+                      toggleRecording();
+                    },
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: uiTextPrimary,
+                            letterSpacing: -0.1,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        if (status == AppStatus.recording)
+                          SizedBox(
+                            height: 16,
+                            width: double.infinity,
+                            child: CustomPaint(
+                              painter: WaveformPainter(
+                                values: waveform,
+                                color: uiPrimaryColor.withAlpha(190),
+                              ),
+                            ),
+                          )
+                        else
                           Text(
-                            title,
+                            subtitle ?? '',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: uiTextPrimary,
-                              letterSpacing: -0.1,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: status == AppStatus.error
+                                  ? const Color(0xFFDC2626)
+                                  : uiTextMuted,
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          if (status == AppStatus.recording)
-                            SizedBox(
-                              height: 16,
-                              width: double.infinity,
-                              child: CustomPaint(
-                                painter: WaveformPainter(
-                                  values: waveform,
-                                  color: uiPrimaryColor.withAlpha(190),
-                                ),
-                              ),
-                            )
-                          else
-                            Text(
-                              subtitle ?? '',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: status == AppStatus.error
-                                    ? const Color(0xFFDC2626)
-                                    : uiTextMuted,
-                              ),
-                            ),
-                        ],
-                      ),
+                      ],
                     ),
-                    _FloatingActions(
-                      status: status,
-                      onSettings: controller.openSettings,
-                      onClose: () async {
-                        await windowManager.hide();
-                      },
-                    ),
-                    const SizedBox(width: 6),
-                  ],
-                ),
+                  ),
+                  _FloatingActions(
+                    status: status,
+                    onSettings: controller.openSettings,
+                    onClose: () async {
+                      await windowManager.hide();
+                    },
+                  ),
+                  const SizedBox(width: 6),
+                ],
               ),
             ),
           ),

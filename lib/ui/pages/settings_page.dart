@@ -22,6 +22,8 @@ const _figmaWindowBg = Color(0xFFF5F5F5);
 const _figmaSidebarBg = Color(0xFFFAFAFA);
 const _figmaHairline = Color(0xFFE5E5E5);
 const _figmaPrimary = Color(0xFF155DFC);
+const _officialSiteUrl = 'https://aiyi-homepage.pages.dev';
+const _privacyPolicyUrl = 'https://aiyi-homepage.pages.dev/privacy.html';
 
 enum _PermissionType { microphone, accessibility, inputMonitoring }
 
@@ -222,8 +224,6 @@ class _SettingsPageState extends State<SettingsPage> {
           _buildTabItem(_SettingsTab.runtime, '运行库'),
           _buildTabItem(_SettingsTab.about, '关于'),
           const Spacer(),
-          _buildSidebarStatusPill(),
-          const SizedBox(height: 16),
         ],
       ),
     );
@@ -354,52 +354,6 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  Widget _buildSidebarStatusPill() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: _figmaHairline),
-        ),
-        child: const Row(
-          children: [
-            _StatusDot(),
-            SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '本地服务运行中',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: _textPrimary,
-                      height: 1.2,
-                    ),
-                  ),
-                  SizedBox(height: 2),
-                  Text(
-                    'Port: 3000',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: _textMuted,
-                      height: 1.2,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildTopHeader() {
     return Container(
       height: 64,
@@ -423,35 +377,28 @@ class _SettingsPageState extends State<SettingsPage> {
           _HeaderIconButton(
             onPressed: widget.controller.showFloatingWindow,
             tooltip: '显示悬浮窗',
-            icon: _clippedHeaderActionIcon(isLeft: true),
+            icon: SvgPicture.asset(
+              'assets/figma/header-mic-1-85.svg',
+              width: 18,
+              height: 18,
+            ),
           ),
           const SizedBox(width: 8),
           _HeaderIconButton(
-            onPressed: () => _showMessage('主题切换将在下一步接入'),
+            onPressed: () async {
+              await widget.controller.toggleThemeMode();
+              if (!mounted) return;
+              final isDarkNow = widget.controller.settings.themeMode == 'dark';
+              _showMessage(isDarkNow ? '已切换到暗色模式' : '已切换到亮色模式');
+            },
             tooltip: '切换主题',
-            icon: _clippedHeaderActionIcon(isLeft: false),
+            icon: SvgPicture.asset(
+              'assets/figma/header-moon-1-85.svg',
+              width: 18,
+              height: 18,
+            ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _clippedHeaderActionIcon({required bool isLeft}) {
-    // Figma exports the two header icons as one SVG (mic + moon). Clip to match.
-    return SizedBox(
-      width: 18,
-      height: 18,
-      child: ClipRect(
-        child: Align(
-          alignment: isLeft ? Alignment.centerLeft : Alignment.centerRight,
-          widthFactor: 0.5,
-          child: SvgPicture.asset(
-            'assets/figma/header-actions-1-85.svg',
-            width: 76,
-            height: 34,
-            fit: BoxFit.contain,
-          ),
-        ),
       ),
     );
   }
@@ -2051,7 +1998,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                   const SizedBox(width: 6),
                   TextButton.icon(
-                    onPressed: () => _openUrl('https://example.com'),
+                    onPressed: () => _openUrl(_officialSiteUrl),
                     icon: SvgPicture.asset(
                       'assets/figma/about-link-web-1-1054.svg',
                       width: 16,
@@ -2061,7 +2008,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                   const SizedBox(width: 6),
                   TextButton.icon(
-                    onPressed: () => _openUrl('https://example.com/privacy'),
+                    onPressed: () => _openUrl(_privacyPolicyUrl),
                     icon: SvgPicture.asset(
                       'assets/figma/about-link-privacy-1-1060.svg',
                       width: 16,
@@ -2266,22 +2213,6 @@ class _HeaderIconButton extends StatelessWidget {
           ),
           child: Center(child: icon),
         ),
-      ),
-    );
-  }
-}
-
-class _StatusDot extends StatelessWidget {
-  const _StatusDot();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 10,
-      height: 10,
-      decoration: BoxDecoration(
-        color: const Color(0xFF16A34A),
-        borderRadius: BorderRadius.circular(999),
       ),
     );
   }

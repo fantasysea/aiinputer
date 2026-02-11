@@ -4,6 +4,7 @@ class AppSettings {
   const AppSettings({
     required this.correctionEnabled,
     required this.injectionMode,
+    required this.themeMode,
     required this.apiBaseUrl,
     required this.apiKey,
     required this.apiModel,
@@ -17,6 +18,7 @@ class AppSettings {
 
   final bool correctionEnabled;
   final InjectionMode injectionMode;
+  final String themeMode;
   final String apiBaseUrl;
   final String apiKey;
   final String apiModel;
@@ -30,6 +32,7 @@ class AppSettings {
   AppSettings copyWith({
     bool? correctionEnabled,
     InjectionMode? injectionMode,
+    String? themeMode,
     String? apiBaseUrl,
     String? apiKey,
     String? apiModel,
@@ -43,6 +46,7 @@ class AppSettings {
     return AppSettings(
       correctionEnabled: correctionEnabled ?? this.correctionEnabled,
       injectionMode: injectionMode ?? this.injectionMode,
+      themeMode: themeMode ?? this.themeMode,
       apiBaseUrl: apiBaseUrl ?? this.apiBaseUrl,
       apiKey: apiKey ?? this.apiKey,
       apiModel: apiModel ?? this.apiModel,
@@ -60,6 +64,7 @@ class AppSettings {
     return {
       'correctionEnabled': correctionEnabled,
       'injectionMode': injectionMode.name,
+      'themeMode': themeMode,
       'apiBaseUrl': apiBaseUrl,
       'apiKey': apiKey,
       'apiModel': apiModel,
@@ -79,6 +84,7 @@ class AppSettings {
         (mode) => mode.name == (json['injectionMode'] as String? ?? 'type'),
         orElse: () => InjectionMode.type,
       ),
+      themeMode: json['themeMode'] as String? ?? 'light',
       apiBaseUrl: json['apiBaseUrl'] as String? ?? 'https://api.openai.com/v1',
       apiKey: json['apiKey'] as String? ?? '',
       apiModel: json['apiModel'] as String? ?? 'gpt-4o-mini',
@@ -95,6 +101,7 @@ class AppSettings {
     return const AppSettings(
       correctionEnabled: true,
       injectionMode: InjectionMode.type,
+      themeMode: 'light',
       apiBaseUrl: 'https://api.openai.com/v1',
       apiKey: '',
       apiModel: 'gpt-4o-mini',

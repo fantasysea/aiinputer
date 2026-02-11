@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>隐私协议 - 爱依 AI Voice</title>
+    <meta
+      name="description"
+      content="爱依 AI Voice 隐私协议：数据处理、权限使用、用户控制能力与第三方服务说明。"
+    />
+    <style>
+      :root {
+        --bg-0: #f3f6ff;
+        --bg-1: #f8faff;
+        --card: #ffffff;
+        --line: #e3e9f4;
+        --text: #0f172a;
+        --muted: #5f6b82;
+        --primary: #155dfc;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+          'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(900px 520px at 8% 0%, #deebff 0%, transparent 56%),
+          linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+      }
+
+      .container {
+        width: min(980px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(9px);
+        -webkit-backdrop-filter: blur(9px);
+        background: rgba(243, 246, 255, 0.78);
+        border-bottom: 1px solid rgba(227, 233, 244, 0.8);
+      }
+
+      .topbar-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 17px;
+        font-weight: 800;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #2b7fff 0%, #4f39f6 100%);
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: #1f2937;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.85);
+      }
+
+      .hero {
+        margin-top: 22px;
+        padding: 26px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, #ffffff 0%, #f7faff 100%);
+        box-shadow: 0 16px 34px rgba(24, 38, 67, 0.08);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 42px);
+        letter-spacing: -0.03em;
+      }
+
+      .subtitle {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.75;
+        font-size: 15px;
+      }
+
+      .meta {
+        margin-top: 10px;
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #1d4ed8;
+        border: 1px solid #d7e5ff;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: #eef4ff;
+      }
+
+      .layout {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 230px 1fr;
+        gap: 12px;
+      }
+
+      .toc,
+      .content {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fff;
+      }
+
+      .toc {
+        padding: 14px;
+        height: fit-content;
+        position: sticky;
+        top: 82px;
+      }
+
+      .toc h2 {
+        margin: 0 0 10px;
+        font-size: 13px;
+        color: #334155;
+      }
+
+      .toc a {
+        display: block;
+        padding: 9px 10px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .toc a:hover {
+        background: #f5f8ff;
+      }
+
+      .content {
+        padding: 18px 20px;
+      }
+
+      .section {
+        padding: 10px 0 12px;
+        border-bottom: 1px dashed #e5e9f3;
+      }
+
+      .section:last-child {
+        border-bottom: 0;
+      }
+
+      h3 {
+        margin: 0 0 8px;
+        font-size: 19px;
+        letter-spacing: -0.01em;
+      }
+
+      p,
+      li {
+        margin: 0;
+        color: #334155;
+        line-height: 1.78;
+        font-size: 14px;
+      }
+
+      ul {
+        margin: 8px 0 0 18px;
+        padding: 0;
+        display: grid;
+        gap: 6px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      a.inline {
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .footer {
+        padding: 18px 0 30px;
+        color: #667085;
+        font-size: 13px;
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .toc {
+          position: static;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .container {
+          width: calc(100% - 24px);
+        }
+
+        .topbar-inner {
+          height: 58px;
+        }
+
+        .hero,
+        .toc,
+        .content {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>爱依 AI Voice</span>
+        </div>
+        <a class="chip" href="/">返回官网</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>隐私协议</h1>
+        <p class="subtitle">
+          我们将隐私与可控性作为核心设计原则。你可以清楚知道数据在哪里、如何处理、
+          以及如何在应用内关闭、清理或修改相关配置。
+        </p>
+        <span class="meta">更新日期：2026-02-12</span>
+      </section>
+
+      <section class="layout">
+        <nav class="toc" aria-label="目录">
+          <h2>目录</h2>
+          <a href="#scope">1. 适用范围</a>
+          <a href="#collect">2. 数据收集</a>
+          <a href="#process">3. 数据处理方式</a>
+          <a href="#permission">4. 权限说明</a>
+          <a href="#control">5. 用户控制能力</a>
+          <a href="#thirdparty">6. 第三方服务</a>
+          <a href="#contact">7. 联系方式</a>
+        </nav>
+
+        <article class="content">
+          <section id="scope" class="section">
+            <h3>1. 适用范围</h3>
+            <p>
+              本协议适用于爱依 AI Voice 桌面端应用（macOS / Windows）及其官网页面。
+              若你在应用中配置第三方 AI 服务，相关请求也会受该服务商隐私政策约束。
+            </p>
+          </section>
+
+          <section id="collect" class="section">
+            <h3>2. 数据收集</h3>
+            <ul>
+              <li>本地设置：热键、注入模式、模型路径、API 参数等。</li>
+              <li>本地历史：识别结果与时间戳（若你未关闭或清空历史功能）。</li>
+              <li>本地日志：用于诊断识别、注入和运行库加载异常。</li>
+            </ul>
+          </section>
+
+          <section id="process" class="section">
+            <h3>3. 数据处理方式</h3>
+            <p>
+              默认语音识别流程在本地执行。仅当你主动启用“AI 纠错”并填写兼容 API
+              参数时，识别文本才会发送至你指定的第三方接口处理。
+            </p>
+          </section>
+
+          <section id="permission" class="section">
+            <h3>4. 权限说明</h3>
+            <ul>
+              <li>麦克风权限：用于录音输入。</li>
+              <li>辅助功能权限：用于文本注入与快捷键相关能力。</li>
+              <li>输入监控权限（按需）：用于高级输入上下文能力。</li>
+            </ul>
+          </section>
+
+          <section id="control" class="section">
+            <h3>5. 用户控制能力</h3>
+            <p>
+              你可随时在应用中关闭纠错、清空历史、卸载模型、修改 API 地址与 Key；
+              也可通过系统权限面板撤销相关授权。
+            </p>
+          </section>
+
+          <section id="thirdparty" class="section">
+            <h3>6. 第三方服务</h3>
+            <p>
+              若你启用第三方大模型 API，请同时阅读并遵守相应平台的服务条款与隐私政策。
+              爱依不会替你修改或上传额外账号信息。
+            </p>
+          </section>
+
+          <section id="contact" class="section">
+            <h3>7. 联系方式</h3>
+            <p>
+              项目主页：
+              <a class="inline" href="https://github.com/fantasysea/aiinputer" target="_blank" rel="noreferrer">
+                https://github.com/fantasysea/aiinputer
+              </a>
+            </p>
+            <p class="muted" style="margin-top: 6px;">
+              若协议内容发生变更，我们会在此页面更新版本日期。
+            </p>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <footer class="container footer">© 爱依 AI Voice</footer>
+  </body>
+</html>

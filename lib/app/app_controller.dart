@@ -369,6 +369,13 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> toggleThemeMode() async {
+    final next = _settings.themeMode == 'dark' ? 'light' : 'dark';
+    _settings = _settings.copyWith(themeMode: next);
+    await _settingsStore.save(_settings);
+    notifyListeners();
+  }
+
   Future<void> selectModel(InstalledModel model) async {
     _activeModel = model;
     _settings = _settings.copyWith(activeModelId: model.id);
@@ -946,8 +953,8 @@ class AppController extends ChangeNotifier {
     await windowManager.setHasShadow(true);
     await windowManager.setBackgroundColor(const Color(0xFFF5F5F7));
     await windowManager.setTitleBarStyle(
-      TitleBarStyle.normal,
-      windowButtonVisibility: true,
+      TitleBarStyle.hidden,
+      windowButtonVisibility: false,
     );
     await windowManager.setMinimumSize(_panelMinSize);
     await windowManager.setMaximumSize(_panelMaxSize);
