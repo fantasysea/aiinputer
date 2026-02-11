@@ -8,6 +8,7 @@ class AppSettings {
     required this.apiKey,
     required this.apiModel,
     required this.apiProvider,
+    required this.correctionSystemPrompt,
     required this.hotkey,
     required this.historyDays,
     required this.activeModelId,
@@ -20,6 +21,7 @@ class AppSettings {
   final String apiKey;
   final String apiModel;
   final String apiProvider;
+  final String correctionSystemPrompt;
   final String hotkey;
   final int historyDays;
   final String? activeModelId;
@@ -32,6 +34,7 @@ class AppSettings {
     String? apiKey,
     String? apiModel,
     String? apiProvider,
+    String? correctionSystemPrompt,
     String? hotkey,
     int? historyDays,
     String? activeModelId,
@@ -44,6 +47,8 @@ class AppSettings {
       apiKey: apiKey ?? this.apiKey,
       apiModel: apiModel ?? this.apiModel,
       apiProvider: apiProvider ?? this.apiProvider,
+      correctionSystemPrompt:
+          correctionSystemPrompt ?? this.correctionSystemPrompt,
       hotkey: hotkey ?? this.hotkey,
       historyDays: historyDays ?? this.historyDays,
       activeModelId: activeModelId ?? this.activeModelId,
@@ -59,6 +64,7 @@ class AppSettings {
       'apiKey': apiKey,
       'apiModel': apiModel,
       'apiProvider': apiProvider,
+      'correctionSystemPrompt': correctionSystemPrompt,
       'hotkey': hotkey,
       'historyDays': historyDays,
       'activeModelId': activeModelId,
@@ -77,6 +83,7 @@ class AppSettings {
       apiKey: json['apiKey'] as String? ?? '',
       apiModel: json['apiModel'] as String? ?? 'gpt-4o-mini',
       apiProvider: json['apiProvider'] as String? ?? 'openai',
+      correctionSystemPrompt: json['correctionSystemPrompt'] as String? ?? '',
       hotkey: json['hotkey'] as String? ?? 'ALT+SPACE',
       historyDays: json['historyDays'] as int? ?? 7,
       activeModelId: json['activeModelId'] as String?,
@@ -92,6 +99,7 @@ class AppSettings {
       apiKey: '',
       apiModel: 'gpt-4o-mini',
       apiProvider: 'openai',
+      correctionSystemPrompt: '',
       hotkey: 'ALT+SPACE',
       historyDays: 7,
       activeModelId: null,

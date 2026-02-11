@@ -125,6 +125,7 @@ void main() {
       textInjector: TextInjector(),
       hotkeyService: _FakeHotkeyService(),
       trayService: TrayService(
+        onShowFloatingWindow: () {},
         onStartRecording: () {},
         onStopRecording: () {},
         onToggleCorrection: () {},

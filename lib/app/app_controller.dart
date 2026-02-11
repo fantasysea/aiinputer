@@ -60,12 +60,12 @@ class AppController extends ChangeNotifier {
 
   final navigatorKey = GlobalKey<NavigatorState>();
 
-  static const Size _floatingSize = Size(240, 64);
+  static const Size _floatingSize = Size(320, 66);
   static const Size _panelMinSize = Size(640, 520);
   static const Size _panelMaxSize = Size(1920, 1200);
-  static const Size _settingsSize = Size(720, 720);
-  static const Size _historySize = Size(720, 640);
-  static const Size _modelsSize = Size(860, 720);
+  static const Size _settingsSize = Size(1024, 800);
+  static const Size _historySize = Size(1024, 800);
+  static const Size _modelsSize = Size(1024, 800);
 
   AppStatus _status = AppStatus.idle;
   AppSettings _settings = AppSettings.defaults();
@@ -377,6 +377,34 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> uninstallModel(InstalledModel model) async {
+    if (_isBusy) {
+      return;
+    }
+    _isBusy = true;
+    _downloadError = null;
+    notifyListeners();
+    try {
+      await _modelManager.uninstall(model);
+      _installedModels = await _modelManager.listInstalled();
+
+      if (_settings.activeModelId == model.id) {
+        _settings = _settings.copyWith(activeModelId: null);
+        await _settingsStore.save(_settings);
+        _activeModel = null;
+        _sherpaOnnxService.dispose();
+      }
+      notifyListeners();
+    } catch (error) {
+      _downloadError = '模型删除失败：$error';
+      notifyListeners();
+      rethrow;
+    } finally {
+      _isBusy = false;
+      notifyListeners();
+    }
+  }
+
   Future<bool> downloadModel(ModelEntry entry) async {
     if (_downloadingModelId != null) {
       return false;
@@ -439,6 +467,10 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> testApiConnection(AppSettings candidate) async {
+    await _correctionService.testConnection(candidate);
+  }
+
   Future<bool> downloadRuntime() async {
     if (_runtimeDownloadProgress != null) {
       return false;
@@ -487,6 +519,11 @@ class AppController extends ChangeNotifier {
       _runtimeDownloadProgress = null;
       notifyListeners();
     }
+  }
+
+  Future<void> reloadRuntime() async {
+    await _resolveRuntimePath();
+    notifyListeners();
   }
 
   Future<void> reloadInstalledModels() async {
@@ -933,6 +970,7 @@ class AppController extends ChangeNotifier {
     await windowManager.setMinimumSize(_floatingSize);
     await windowManager.setMaximumSize(_floatingSize);
     await windowManager.setSize(_floatingSize);
+    await windowManager.setAlignment(Alignment.bottomRight);
     // Delay to ensure layer is ready before applying corner radius
     await Future.delayed(const Duration(milliseconds: 50));
     await _setWindowCornerRadius(_floatingSize.height / 2);

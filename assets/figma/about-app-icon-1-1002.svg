@@ -1,0 +1,16 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Simplified for flutter_svg compatibility: no filters; defs before use. -->
+  <defs>
+    <linearGradient id="paint0_linear_1_1002" x1="20" y1="0" x2="100" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2B7FFF"/>
+      <stop offset="1" stop-color="#4F39F6"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M20 16C20 7.16344 27.1634 0 36 0H84C92.8366 0 100 7.16344 100 16V64C100 72.8366 92.8366 80 84 80H36C27.1634 80 20 72.8366 20 64V16Z" fill="url(#paint0_linear_1_1002)" shape-rendering="crispEdges"/>
+    <path d="M60 21.6665C58.6739 21.6665 57.4021 22.1933 56.4645 23.131C55.5268 24.0687 55 25.3404 55 26.6665V39.9998C55 41.3259 55.5268 42.5977 56.4645 43.5354C57.4021 44.4731 58.6739 44.9998 60 44.9998C61.3261 44.9998 62.5979 44.4731 63.5355 43.5354C64.4732 42.5977 65 41.3259 65 39.9998V26.6665C65 25.3404 64.4732 24.0687 63.5355 23.131C62.5979 22.1933 61.3261 21.6665 60 21.6665Z" stroke="white" stroke-width="1.66667"/>
+    <path d="M71.6667 36.6665V39.9998C71.6667 43.094 70.4375 46.0615 68.2496 48.2494C66.0617 50.4373 63.0942 51.6665 60 51.6665C56.9058 51.6665 53.9384 50.4373 51.7505 48.2494C49.5625 46.0615 48.3334 43.094 48.3334 39.9998V36.6665" stroke="white" stroke-width="1.66667"/>
+    <path d="M60 51.6665V58.3332" stroke="white" stroke-width="1.66667"/>
+    <path d="M53.3334 58.3335H66.6667" stroke="white" stroke-width="1.66667"/>
+  </g>
+</svg>

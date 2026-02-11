@@ -75,8 +75,10 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/app_icon.svg
     - assets/tray_icon.svg
     - assets/tray_icon.png
+    - assets/figma/
     - macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png
     - windows/runner/resources/app_icon.ico
 

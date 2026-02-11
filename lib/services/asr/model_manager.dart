@@ -102,6 +102,11 @@ class ModelManager {
     await _writeRegistry(updated);
   }
 
+  Future<void> uninstall(InstalledModel model) async {
+    await _safeDeleteDir(Directory(model.directory));
+    await remove(model.id);
+  }
+
   Future<void> _saveInstalled(InstalledModel model) async {
     final models = await listInstalled();
     final updated = [model, ...models.where((item) => item.id != model.id)];

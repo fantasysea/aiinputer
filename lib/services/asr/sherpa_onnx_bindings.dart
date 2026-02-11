@@ -292,6 +292,10 @@ final class SherpaOnnxBindings {
 
   final DynamicLibrary _library;
 
+  // Keep a read reference so the DynamicLibrary stays alive
+  // for the lifetime of this bindings instance.
+  DynamicLibrary get library => _library;
+
   final Pointer<SherpaOnnxOfflineRecognizer> Function(
     Pointer<SherpaOnnxOfflineRecognizerConfig>,
   )

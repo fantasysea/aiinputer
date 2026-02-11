@@ -24,7 +24,7 @@ class CorrectionService {
       return input;
     }
     final url = Uri.parse('${settings.apiBaseUrl}/chat/completions');
-    final prompt = _buildPrompt(input);
+    final prompt = _buildPrompt(input, settings);
 
     final timeoutSeconds = _computeTimeoutSeconds(
       provider: settings.apiProvider,
@@ -75,12 +75,59 @@ class CorrectionService {
     return text.trim();
   }
 
-  Map<String, String> _buildPrompt(String input) {
+  Future<void> testConnection(AppSettings settings) async {
+    if (settings.apiKey.trim().isEmpty) {
+      throw Exception('API Key 为空');
+    }
+    if (settings.apiBaseUrl.trim().isEmpty) {
+      throw Exception('Base URL 为空');
+    }
+    if (settings.apiModel.trim().isEmpty) {
+      throw Exception('模型名称为空');
+    }
+
+    final url = Uri.parse('${settings.apiBaseUrl}/chat/completions');
+    final client = http.Client();
+    try {
+      final response = await client
+          .post(
+            url,
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ${settings.apiKey}',
+            },
+            body: jsonEncode({
+              'model': settings.apiModel,
+              'temperature': 0,
+              'max_tokens': 4,
+              'messages': const [
+                {'role': 'system', 'content': 'You are a helpful assistant.'},
+                {'role': 'user', 'content': 'Reply with: ok'},
+              ],
+            }),
+          )
+          .timeout(const Duration(seconds: 12));
+
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        final body = response.body;
+        final snippet = body.length > 300 ? body.substring(0, 300) : body;
+        throw Exception('HTTP ${response.statusCode}: $snippet');
+      }
+    } on TimeoutException {
+      throw Exception('测试连接超时');
+    } finally {
+      client.close();
+    }
+  }
+
+  Map<String, String> _buildPrompt(String input, AppSettings settings) {
     final terms = _terms.join(', ');
+    final override = settings.correctionSystemPrompt.trim();
+    final systemPrompt = override.isEmpty
+        ? '你是中文语音转文字纠错助手。请纠正错别字、同音字和标点，保持技术术语和产品名不被改写。'
+        : override;
     return {
-      'system':
-          '你是中文语音转文字纠错助手。请纠正错别字、同音字和标点，'
-          '保持技术术语和产品名不被改写。',
+      'system': systemPrompt,
       'user':
           '以下是转写文本，请纠错并仅返回纠错后的文本。\n'
           '需要保留的术语：$terms\n'
